@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Final Speaking Test — Units 11–15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#d6256b; --pink-soft:#fde3ee; --blue:#1590c4; --blue-soft:#e3f3fb;
+  --ink:#1d2b36; --muted:#5f7280; --paper:#f7fbfd; --card:#ffffff; --line:#d6e6ee;
+  --good:#1f9a6c; --good-soft:#e2f6ee; --bad:#d9622b; --bad-soft:#fdeee5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --pink:#ff6fa5; --pink-soft:#3a1d2a; --blue:#5cc2f0; --blue-soft:#14303f;
+    --ink:#e8eff3; --muted:#9fb1bd; --paper:#10171c; --card:#18222a; --line:#2a3943;
+    --good:#4fd3a0; --good-soft:#123329; --bad:#ff9a66; --bad-soft:#3a2418;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.55;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.5rem;line-height:1.25;margin:6px 0 4px;color:var(--pink)}
+.sub{color:var(--muted);font-weight:700;margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin:4px 0}
+label{display:block;font-weight:800;margin-bottom:6px}
+input[type=text]{width:100%;font-size:1.6rem;font-weight:800;letter-spacing:.08em;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 12px;font-weight:800;font-size:1.1rem;background:var(--pink);color:#fff;margin-top:14px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.small{font-size:.88rem;color:var(--muted)}
+.warn{background:var(--bad-soft);color:var(--ink);border-radius:12px;padding:10px 12px;font-weight:700;font-size:.92rem;margin-top:10px}
+.hidden{display:none!important}
+/* exam */
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted);font-size:.95rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+.unit{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:800;border-radius:99px;padding:2px 12px;font-size:.9rem}
+.role{font-weight:800;color:var(--muted);margin:10px 0 2px}
+.prompt{font-size:1.45rem;font-weight:800;line-height:1.45;margin:4px 0 6px}
+.hint{color:var(--muted);font-weight:700;font-size:.95rem}
+.mic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:150px;height:150px;margin:22px auto 8px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 18px rgba(214,37,107,.3)}
+.mic .ic{font-size:2.6rem;line-height:1}
+.mic.on{background:var(--bad);animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,98,43,.5)}100%{box-shadow:0 0 0 22px rgba(217,98,43,0)}}
+.live{min-height:2.8em;text-align:center;color:var(--muted);font-weight:700}
+.status{min-height:1.6em;text-align:center;font-weight:800}
+.status.ok{color:var(--good)} .status.no{color:var(--bad)}
+.skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font-weight:700}
+.big{font-size:3rem;text-align:center;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ start ============ -->
+<section id="sStart">
+  <h1>Final Speaking Test<br>Units 11–15</h1>
+  <p class="sub">期末スピーキングテスト（全25問）</p>
+  <div class="card">
+    <ul class="rules">
+      <li>日本語の場面を読んで、<b>英語で</b>言ってください。</li>
+      <li>🎤を押して話します。話し終わると自動で次の問題へ進みます。</li>
+      <li>各問題は<b>1回だけ</b>。（何も聞こえなかったときだけ、やり直せます）</li>
+      <li>正解・不正解は表示されません。結果は先生に送られます。</li>
+      <li>静かな場所で、スマホに近づいて、はっきり話しましょう。約10分です。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <label for="sid">学籍番号 Student number</label>
+    <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="例 2412345">
+    <div class="warn hidden" id="again">このスマホでは、すでに受験しています。もう一度受けると「2回目」として先生に記録されます。</div>
+    <div class="warn hidden" id="noSR">このブラウザでは音声認識が使えません。iPhone は Safari、Android は Chrome で開いてください。</div>
+    <button class="btn" id="goCheck" disabled>次へ　Next</button>
+  </div>
+</section>
+
+<!-- ============ mic check ============ -->
+<section id="sCheck" class="hidden">
+  <h1>マイクのテスト</h1>
+  <p class="sub">これは練習です（点数には入りません）</p>
+  <div class="card">
+    <div class="role">英語で言ってみよう：</div>
+    <div class="prompt">"Hello! My name is ___."</div>
+    <button class="mic" id="micCheck"><span class="ic">🎤</span><span>押して話す</span></button>
+    <div class="live" id="liveCheck"></div>
+    <div class="status" id="stCheck"></div>
+    <button class="btn" id="goExam" disabled>テストを始める　Start</button>
+  </div>
+</section>
+
+<!-- ============ exam ============ -->
+<section id="sExam" class="hidden">
+  <div class="top"><span id="qNum">1 / 25</span><span id="qUnit" class="unit">Unit 11</span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="card">
+    <div class="role" id="qRole"></div>
+    <div class="prompt" id="qJa"></div>
+    <div class="hint" id="qHint"></div>
+    <button class="mic" id="micQ"><span class="ic">🎤</span><span>押して話す</span></button>
+    <div class="live" id="liveQ"></div>
+    <div class="status" id="stQ"></div>
+    <button class="skip" id="skipQ">わからない（次へ）</button>
+  </div>
+</section>
+
+<!-- ============ done ============ -->
+<section id="sDone" class="hidden">
+  <h1>お疲れさまでした！</h1>
+  <div class="card">
+    <div class="big" id="doneIcon">⏳</div>
+    <p id="doneMsg" style="text-align:center;font-weight:800">結果を送信しています…</p>
+    <p class="small" style="text-align:center" id="doneInfo"></p>
+    <button class="btn hidden" id="retrySend">もう一度送信する</button>
+  </div>
+</section>
+
+</div>
+<script>
+/* ===================== where results go (Google Form) =====================
+   FORM_ACTION: the form's ".../formResponse" address. ENTRY: the entry ids of its questions.
+   Until these are filled in, results are only kept on the phone (see console). */
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdfrkLduHdgwZ-iM1-XDizrxKgwmutSO_YbedGWQbtZbkr-xQ/formResponse";
+const ENTRY = { sid: "entry.688906965", total: "entry.197711703", u11: "entry.713849731", u12: "entry.997717494",
+  u13: "entry.2087546520", u14: "entry.1233574125", u15: "entry.1604143769", detail: "entry.1996893654" };
+const TEST_ID = "final-u11-15-v1";
+
+/* ===================== the 25 items =====================
+   Rubric: 1 point when every "need" group is heard (any one choice in a group is enough).
+   Matching forgives accent (l/r, b/v, th/s, f/h, extra vowels…); grammar and accent are not scored. */
+const ITEMS = [
+ // Unit 11 — What Kind of Style Do You Like?
+ {u:11, role:"友達に聞こう", ja:"「どんなスタイルが好き？」", model:"What kind of style do you like?", need:[["style","styles"],["like","into","kind"]]},
+ {u:11, role:"自分のことを言おう", ja:"「ストリート系にハマってるよ。」", model:"I'm into street style.", need:[["street"],["into","like","love"]]},
+ {u:11, role:"友達に聞こう", ja:"「一番よく着る色は何？」", model:"What colours do you wear the most?", need:[["color","colors","colour","colours"],["wear"]]},
+ {u:11, role:"自分のことを言おう", ja:"「黒が似合うと思う。」", model:"I think black suits me.", need:[["black"],["suit","suits","look good","looks good"]]},
+ {u:11, role:"友達と話そう", ja:"「私も同じ！あなたはどう？」", model:"Same here! What about you?", need:[["same"],["you"]]},
+ // Unit 12 — Making Plans
+ {u:12, role:"友達を誘う前に", ja:"「今週の土曜日、空いてる？」", model:"Are you free this Saturday?", need:[["free"],["saturday"]]},
+ {u:12, role:"友達を誘おう", ja:"「天神の新しいカフェに行かない？」", model:"Do you want to go to the new café in Tenjin?", need:[["cafe","coffee shop","café"],["want","lets","how about","why dont","go"]]},
+ {u:12, role:"誘われたら", ja:"「いいね！何時？」", model:"Sounds good! What time?", need:[["what time"],["good","sure","great","ok","okay","love","nice"]]},
+ {u:12, role:"やさしく断ろう", ja:"「行きたいけど、バイトがあるんだ。」", model:"I'd love to, but I have work.", need:[["but"],["work","shift","job","part time"]]},
+ {u:12, role:"待ち合わせを決めよう", ja:"「4時に駅で会おう。」", model:"Let's meet at the station at four.", need:[["meet"],["station"],["four","4"]]},
+ // Unit 13 — At a Restaurant
+ {u:13, role:"レストランで（お客さん）", ja:"「お会計をお願いします。」", model:"Could we have the check, please?", need:[["check","bill","cheque"]]},
+ {u:13, role:"注文がちがう（お客さん）", ja:"「アイスティーを頼んだんですが…（ホットではなく）」", model:"Sorry, but I ordered an iced tea, not a hot tea.", need:[["ordered","order"],["iced tea","ice tea","iced","ice"]]},
+ {u:13, role:"料理が冷めている（お客さん）", ja:"「少し冷めています。温めてもらえますか？」", model:"This is a little cold. Could you warm it up?", need:[["cold"],["warm","heat"]]},
+ {u:13, role:"店員さんに伝えよう", ja:"「卵アレルギーです。」", model:"I'm allergic to eggs.", need:[["allergic","allergy","allergies"],["egg","eggs"]]},
+ {u:13, role:"支払いのとき（お客さん）", ja:"「別々に払えますか？」", model:"Can we pay separately?", need:[["pay"],["separately","separate"]]},
+ // Unit 14 — Ordering
+ {u:14, role:"あなたは店員です", ja:"「ご注文はお決まりですか？」", model:"Are you ready to order?", need:[["ready"],["order"]]},
+ {u:14, role:"あなたはお客さんです", ja:"「チーズバーガーをお願いします。」", model:"Can I get a cheeseburger, please?", need:[["cheeseburger","cheese burger","burger","hamburger"]]},
+ {u:14, role:"あなたは店員です", ja:"「ポテトもお付けしますか？」", model:"Would you like fries with that?", need:[["fries","french fries","fry","potato","potatoes"],["like","want"]]},
+ {u:14, role:"あなたは店員です", ja:"「店内ですか、お持ち帰りですか？」", model:"For here or to go?", need:[["here"],["go","take out","takeout"]]},
+ {u:14, role:"あなたはお客さんです", ja:"「おいくらですか？」", model:"How much is it?", need:[["how much"]]},
+ // Unit 15 — Shopping for Clothes
+ {u:15, role:"服屋さんで（お客さん）", ja:"「ジャケットを探しています。」", model:"I'm looking for a jacket.", need:[["looking","look for","looking for"],["jacket"]]},
+ {u:15, role:"服屋さんで（お客さん）", ja:"「これを試着してもいいですか？」", model:"Can I try this on?", need:[["try","tried"],["on","one"]]},
+ {u:15, role:"試着したら（お客さん）", ja:"「大きすぎます。小さいサイズはありますか？」", model:"It's too big. Do you have a smaller size?", need:[["big"],["small","smaller"]]},
+ {u:15, role:"レジで（お客さん）", ja:"「カードで払えますか？」", model:"Can I pay by card?", need:[["pay"],["card","credit"]]},
+ {u:15, role:"決めたら（お客さん）", ja:"「これにします。（買います）」", model:"I'll take it.", need:[["take"]]},
+];
+
+/* ===================== forgiving matching (same as the vocabulary quizzes) ===================== */
+const norm = s => ' ' + s.toLowerCase().replace(/é/g, 'e').replace(/['’]/g, '').replace(/%/g, ' percent ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const words = s => norm(s).trim().split(' ').filter(Boolean);
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const sndKey = w => w.replace(/^wh/, 'h').replace(/^kn/, 'n').replace(/ph/g, 'f').replace(/th/g, 's').replace(/sh/g, 's')
+  .replace(/ck/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/[cq]/g, 'k').replace(/x/g, 'ks').replace(/z/g, 's')
+  .replace(/v/g, 'b').replace(/l/g, 'r').replace(/f/g, 'h').replace(/w/g, 'h').replace(/d(?=$)/, 't')
+  .replace(/(.)\1+/g, '$1').replace(/(?!^)[aeiouy]+/g, '').replace(/^[aeiouy]+/, 'a');
+function nearWord(t, h) {
+  if (t === h) return true;
+  if (t.length <= 2) return false;
+  const kt = sndKey(t), kh = sndKey(h);
+  if (kt === kh) return true;
+  if (kt.length >= 3 && lev(kt, kh) <= 1) return true;
+  return lev(t, h) <= (t.length >= 7 ? 2 : 1);
+}
+const heardToks = a => { const w = words(a), out = [...w]; for (let i = 0; i + 1 < w.length; i++) out.push(w[i] + w[i + 1]); return out; };
+const nearIn = (t, toks) => toks.some(h => nearWord(t, h));
+function phraseIn(p, heard) {               /* p: "how much", heard: transcript */
+  const ws = words(p), toks = heardToks(heard), n = norm(heard);
+  if (n.includes(norm(p))) return true;
+  return ws.length > 1 ? (nearIn(ws.join(''), toks) || ws.every(w => nearIn(w, toks))) : nearIn(ws[0], toks);
+}
+function score(item, alts) {               /* best over the recognizer's alternatives */
+  let best = { pass: false, match: 0, heard: alts[0] || "" };
+  for (const a of alts) {
+    const pass = item.need.every(g => g.some(p => phraseIn(p, a)));
+    const mw = words(item.model), toks = heardToks(a);
+    const match = Math.round(mw.filter(w => nearIn(w, toks)).length / mw.length * 100);
+    if ((pass && !best.pass) || (pass === best.pass && match > best.match)) best = { pass, match, heard: a };
+  }
+  return best;
+}
+
+/* ===================== speech recognition ===================== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, listening = false;
+function listen(btn, liveEl, done) {
+  if (!SR || listening) return;
+  let alts = [], interim = "", gotAny = false, timer;
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 3;
+  rec.onresult = e => {
+    interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) { gotAny = true; for (let k = 0; k < r.length; k++) alts.push(r[k].transcript); }
+      else interim += r[0].transcript;
+    }
+    liveEl.textContent = (alts[0] || interim || "");
+  };
+  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") alert("マイクを許可してください（設定 → ブラウザ → マイク）。"); };
+  rec.onend = () => {
+    clearTimeout(timer); listening = false; btn.classList.remove("on"); btn.lastChild.textContent = "押して話す";
+    if (!gotAny && interim.trim()) alts.push(interim);            /* Safari sometimes ends without a final */
+    done(alts.filter(a => a && a.trim()));
+  };
+  try { rec.start(); listening = true; btn.classList.add("on"); btn.lastChild.textContent = "聞いています…"; liveEl.textContent = ""; }
+  catch (err) { listening = false; }
+  timer = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 12000);
+}
+function stopListen() { if (rec && listening) { try { rec.stop(); } catch (e) {} } }
+
+/* ===================== flow ===================== */
+const $ = id => document.getElementById(id);
+const show = id => ["sStart", "sCheck", "sExam", "sDone"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+let sid = "", qi = 0, results = [], t0 = 0, qStart = 0;
+const prevDone = JSON.parse(localStorage.getItem(TEST_ID + ":done") || "[]");
+if (prevDone.length) $("again").classList.remove("hidden");
+if (!SR) $("noSR").classList.remove("hidden");
+
+$("sid").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/[^0-9A-Za-z-]/g, "");
+  $("goCheck").disabled = e.target.value.length < 3 || !SR;
+});
+$("goCheck").addEventListener("click", () => {
+  sid = $("sid").value.trim();
+  if (!confirm(`学籍番号は「${sid}」で合っていますか？`)) return;
+  show("sCheck");
+});
+$("micCheck").addEventListener("click", () => {
+  if (listening) return stopListen();
+  $("stCheck").textContent = "";
+  listen($("micCheck"), $("liveCheck"), alts => {
+    if (alts.length) { $("stCheck").className = "status ok"; $("stCheck").textContent = "OK！マイクは使えます。"; $("goExam").disabled = false; }
+    else { $("stCheck").className = "status no"; $("stCheck").textContent = "聞こえませんでした。もう一度、大きな声で。"; }
+  });
+});
+$("goExam").addEventListener("click", () => { t0 = Date.now(); qi = 0; results = []; show("sExam"); renderQ(); });
+
+function renderQ() {
+  const it = ITEMS[qi];
+  $("qNum").textContent = `${qi + 1} / ${ITEMS.length}`;
+  $("qUnit").textContent = `Unit ${it.u}`;
+  $("qBar").style.width = (qi / ITEMS.length * 100) + "%";
+  $("qRole").textContent = it.role;
+  $("qJa").textContent = it.ja;
+  $("qHint").textContent = "英語で言おう";
+  $("liveQ").textContent = ""; $("stQ").textContent = ""; $("stQ").className = "status";
+  $("micQ").disabled = false; $("skipQ").disabled = false;
+  qStart = Date.now(); window.scrollTo(0, 0);
+}
+function record(r) {
+  results[qi] = { pass: r.pass ? 1 : 0, match: r.match, heard: r.heard, sec: Math.round((Date.now() - qStart) / 1000) };
+  $("micQ").disabled = true; $("skipQ").disabled = true;
+  $("stQ").className = "status"; $("stQ").textContent = "✓ 記録しました";
+  setTimeout(() => { qi++; if (qi < ITEMS.length) renderQ(); else finish(); }, 900);
+}
+$("micQ").addEventListener("click", () => {
+  if (listening) return stopListen();
+  $("stQ").textContent = "";
+  listen($("micQ"), $("liveQ"), alts => {
+    if (!alts.length) { $("stQ").className = "status no"; $("stQ").textContent = "聞こえませんでした。もう一度🎤を押してね。"; return; }
+    record(score(ITEMS[qi], alts));
+  });
+});
+$("skipQ").addEventListener("click", () => {
+  if (listening) return;
+  if (!confirm("この問題をとばしますか？（0点になります）")) return;
+  record({ pass: false, match: 0, heard: "(skipped)" });
+});
+
+/* ===================== results ===================== */
+function payload() {
+  const unit = u => ITEMS.reduce((s, it, i) => s + (it.u === u ? results[i].pass : 0), 0);
+  const total = results.reduce((s, r) => s + r.pass, 0);
+  const avg = Math.round(results.reduce((s, r) => s + r.match, 0) / results.length);
+  const attempt = prevDone.length + 1;
+  const items = results.map(r => r.pass).join("").replace(/(.{5})(?!$)/g, "$1 ");
+  const heard = results.map((r, i) => `${i + 1}${r.pass ? "✓" : "✗"} ${r.heard}`).join(" | ");
+  const detail = `items ${items} · words matched ${avg}% · ${Math.round((Date.now() - t0) / 60000)} min · attempt ${attempt} · ${heard}`;
+  return { sid, total, u11: unit(11), u12: unit(12), u13: unit(13), u14: unit(14), u15: unit(15), detail };
+}
+async function send(p) {
+  if (!FORM_ACTION) { console.log("No Google Form set yet. Result:", p); return true; }
+  const body = new URLSearchParams();
+  for (const k in ENTRY) if (ENTRY[k]) body.append(ENTRY[k], p[k]);
+  try { await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body }); return true; }
+  catch (e) { return false; }
+}
+let lastPayload = null;
+async function finish() {
+  $("qBar").style.width = "100%";
+  show("sDone");
+  lastPayload = payload();
+  localStorage.setItem(TEST_ID + ":pending", JSON.stringify(lastPayload));
+  const ok = await send(lastPayload);
+  doneScreen(ok);
+}
+function doneScreen(ok) {
+  if (ok) {
+    localStorage.removeItem(TEST_ID + ":pending");
+    prevDone.push({ sid, at: new Date().toISOString() });
+    localStorage.setItem(TEST_ID + ":done", JSON.stringify(prevDone));
+    $("doneIcon").textContent = "✅";
+    $("doneMsg").textContent = "送信しました。このページを閉じてかまいません。";
+    $("retrySend").classList.add("hidden");
+  } else {
+    $("doneIcon").textContent = "⚠️";
+    $("doneMsg").textContent = "送信できませんでした。電波の良い場所で「もう一度送信する」を押してください。";
+    $("retrySend").classList.remove("hidden");
+  }
+  $("doneInfo").textContent = `学籍番号 ${sid} · ${new Date().toLocaleString("ja-JP")}`;
+}
+$("retrySend").addEventListener("click", async () => { $("doneMsg").textContent = "送信しています…"; doneScreen(await send(lastPayload)); });
+
+/* a result that never got sent (closed while offline): send it now */
+(async () => {
+  const pend = localStorage.getItem(TEST_ID + ":pending");
+  if (pend && FORM_ACTION) { const p = JSON.parse(pend); if (await send(p)) localStorage.removeItem(TEST_ID + ":pending"); }
+})();
+</script>
+</body>
+</html>
