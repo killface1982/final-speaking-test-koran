@@ -59,6 +59,10 @@ input[type=text]{width:100%;font-size:1.6rem;font-weight:800;letter-spacing:.08e
 .status.ok{color:var(--good)} .status.no{color:var(--bad)}
 .skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font-weight:700}
 .big{font-size:3rem;text-align:center;margin:6px 0}
+.typebox{display:flex;gap:8px;margin-top:12px}
+.typebox input{flex:1;min-width:0;font-size:1.1rem;font-weight:700;letter-spacing:0;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.typebox button{border:0;border-radius:12px;padding:0 16px;font-weight:800;background:var(--pink);color:#fff}
+.typelink{display:block;margin:12px auto 0;background:none;border:2px dashed var(--line);border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:800}
 </style>
 </head>
 <body>
@@ -81,7 +85,7 @@ input[type=text]{width:100%;font-size:1.6rem;font-weight:800;letter-spacing:.08e
     <label for="sid">学籍番号 Student number</label>
     <input type="text" id="sid" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="例 2412345">
     <div class="warn hidden" id="again">このスマホでは、すでに受験しています。もう一度受けると「2回目」として先生に記録されます。</div>
-    <div class="warn hidden" id="noSR">このブラウザでは音声認識が使えません。iPhone は Safari、Android は Chrome で開いてください。</div>
+    <div class="warn hidden" id="noSR">このブラウザでは音声認識が使えません。できれば iPhone は Safari、Android は Chrome で開いてください。このまま進むと<b>文字入力</b>で受けることになります（先生に記録されます）。</div>
     <button class="btn" id="goCheck" disabled>次へ　Next</button>
   </div>
 </section>
@@ -96,6 +100,7 @@ input[type=text]{width:100%;font-size:1.6rem;font-weight:800;letter-spacing:.08e
     <button class="mic" id="micCheck"><span class="ic">🎤</span><span>押して話す</span></button>
     <div class="live" id="liveCheck"></div>
     <div class="status" id="stCheck"></div>
+    <button class="typelink hidden" id="typeAll">⌨️ マイクが使えない → 文字で答える</button>
     <button class="btn" id="goExam" disabled>テストを始める　Start</button>
   </div>
 </section>
@@ -111,6 +116,8 @@ input[type=text]{width:100%;font-size:1.6rem;font-weight:800;letter-spacing:.08e
     <button class="mic" id="micQ"><span class="ic">🎤</span><span>押して話す</span></button>
     <div class="live" id="liveQ"></div>
     <div class="status" id="stQ"></div>
+    <button class="typelink hidden" id="typeOne">⌨️ マイクが使えない → 文字で答える</button>
+    <div class="typebox hidden" id="typeBox"><input type="text" id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英語で入力 Type in English" lang="en"><button id="typeGo">OK</button></div>
     <button class="skip" id="skipQ">わからない（次へ）</button>
   </div>
 </section>
@@ -228,7 +235,9 @@ function listen(btn, liveEl, done) {
     }
     liveEl.textContent = (alts[0] || interim || "");
   };
-  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") alert("マイクを許可してください（設定 → ブラウザ → マイク）。"); };
+  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+    alert("マイクを許可してください（設定 → ブラウザ → マイク）。");
+    misses = checkMisses = 2; $("typeAll").classList.remove("hidden"); if (!$("sExam").classList.contains("hidden")) $("typeOne").classList.remove("hidden"); } };
   rec.onend = () => {
     clearTimeout(timer); listening = false; btn.classList.remove("on"); btn.lastChild.textContent = "押して話す";
     if (!gotAny && interim.trim()) alts.push(interim);            /* Safari sometimes ends without a final */
@@ -243,18 +252,19 @@ function stopListen() { if (rec && listening) { try { rec.stop(); } catch (e) {}
 /* ===================== flow ===================== */
 const $ = id => document.getElementById(id);
 const show = id => ["sStart", "sCheck", "sExam", "sDone"].forEach(s => $(s).classList.toggle("hidden", s !== id));
-let sid = "", qi = 0, results = [], t0 = 0, qStart = 0;
+let sid = "", qi = 0, results = [], t0 = 0, qStart = 0, typeAll = false, misses = 0, checkMisses = 0;
 const prevDone = JSON.parse(localStorage.getItem(TEST_ID + ":done") || "[]");
 if (prevDone.length) $("again").classList.remove("hidden");
 if (!SR) $("noSR").classList.remove("hidden");
 
 $("sid").addEventListener("input", e => {
   e.target.value = e.target.value.replace(/[^0-9A-Za-z-]/g, "");
-  $("goCheck").disabled = e.target.value.length < 3 || !SR;
+  $("goCheck").disabled = e.target.value.length < 3;
 });
 $("goCheck").addEventListener("click", () => {
   sid = $("sid").value.trim();
   if (!confirm(`学籍番号は「${sid}」で合っていますか？`)) return;
+  if (!SR) { typeAll = true; return startExam(); }
   show("sCheck");
 });
 $("micCheck").addEventListener("click", () => {
@@ -262,10 +272,16 @@ $("micCheck").addEventListener("click", () => {
   $("stCheck").textContent = "";
   listen($("micCheck"), $("liveCheck"), alts => {
     if (alts.length) { $("stCheck").className = "status ok"; $("stCheck").textContent = "OK！マイクは使えます。"; $("goExam").disabled = false; }
-    else { $("stCheck").className = "status no"; $("stCheck").textContent = "聞こえませんでした。もう一度、大きな声で。"; }
+    else { $("stCheck").className = "status no"; $("stCheck").textContent = "聞こえませんでした。もう一度、大きな声で。";
+      if (++checkMisses >= 2) $("typeAll").classList.remove("hidden"); }
   });
 });
-$("goExam").addEventListener("click", () => { t0 = Date.now(); qi = 0; results = []; show("sExam"); renderQ(); });
+function startExam() { t0 = Date.now(); qi = 0; results = []; show("sExam"); renderQ(); }
+$("goExam").addEventListener("click", startExam);
+$("typeAll").addEventListener("click", () => {
+  if (!confirm("全部の問題を文字で答えますか？（文字で答えたことは先生に記録されます）")) return;
+  typeAll = true; startExam();
+});
 
 function renderQ() {
   const it = ITEMS[qi];
@@ -274,14 +290,19 @@ function renderQ() {
   $("qBar").style.width = (qi / ITEMS.length * 100) + "%";
   $("qRole").textContent = it.role;
   $("qJa").textContent = it.ja;
-  $("qHint").textContent = "英語で言おう";
   $("liveQ").textContent = ""; $("stQ").textContent = ""; $("stQ").className = "status";
-  $("micQ").disabled = false; $("skipQ").disabled = false;
+  $("micQ").disabled = false; $("skipQ").disabled = false; $("typeGo").disabled = false;
+  misses = 0; $("typeIn").value = "";
+  $("micQ").classList.toggle("hidden", typeAll);
+  $("typeOne").classList.add("hidden");
+  $("typeBox").classList.toggle("hidden", !typeAll);
+  $("qHint").textContent = typeAll ? "英語で入力しよう" : "英語で言おう";
   qStart = Date.now(); window.scrollTo(0, 0);
+  if (typeAll) setTimeout(() => $("typeIn").focus(), 50);
 }
-function record(r) {
-  results[qi] = { pass: r.pass ? 1 : 0, match: r.match, heard: r.heard, sec: Math.round((Date.now() - qStart) / 1000) };
-  $("micQ").disabled = true; $("skipQ").disabled = true;
+function record(r, typed) {
+  results[qi] = { pass: r.pass ? 1 : 0, match: r.match, heard: r.heard, typed: !!typed, sec: Math.round((Date.now() - qStart) / 1000) };
+  $("micQ").disabled = true; $("skipQ").disabled = true; $("typeGo").disabled = true;
   $("stQ").className = "status"; $("stQ").textContent = "✓ 記録しました";
   setTimeout(() => { qi++; if (qi < ITEMS.length) renderQ(); else finish(); }, 900);
 }
@@ -289,10 +310,21 @@ $("micQ").addEventListener("click", () => {
   if (listening) return stopListen();
   $("stQ").textContent = "";
   listen($("micQ"), $("liveQ"), alts => {
-    if (!alts.length) { $("stQ").className = "status no"; $("stQ").textContent = "聞こえませんでした。もう一度🎤を押してね。"; return; }
+    if (!alts.length) { $("stQ").className = "status no"; $("stQ").textContent = "聞こえませんでした。もう一度🎤を押してね。";
+      if (++misses >= 2) $("typeOne").classList.remove("hidden"); return; }
     record(score(ITEMS[qi], alts));
   });
 });
+$("typeOne").addEventListener("click", () => {
+  $("typeOne").classList.add("hidden"); $("typeBox").classList.remove("hidden"); $("typeIn").focus();
+});
+function typedAnswer() {
+  const t = $("typeIn").value.trim();
+  if (!t || $("typeGo").disabled) return;
+  record(score(ITEMS[qi], [t]), true);
+}
+$("typeGo").addEventListener("click", typedAnswer);
+$("typeIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) typedAnswer(); });
 $("skipQ").addEventListener("click", () => {
   if (listening) return;
   if (!confirm("この問題をとばしますか？（0点になります）")) return;
@@ -306,8 +338,9 @@ function payload() {
   const avg = Math.round(results.reduce((s, r) => s + r.match, 0) / results.length);
   const attempt = prevDone.length + 1;
   const items = results.map(r => r.pass).join("").replace(/(.{5})(?!$)/g, "$1 ");
-  const heard = results.map((r, i) => `${i + 1}${r.pass ? "✓" : "✗"} ${r.heard}`).join(" | ");
-  const detail = `items ${items} · words matched ${avg}% · ${Math.round((Date.now() - t0) / 60000)} min · attempt ${attempt} · ${heard}`;
+  const heard = results.map((r, i) => `${i + 1}${r.pass ? "✓" : "✗"}${r.typed ? "⌨" : ""} ${r.heard}`).join(" | ");
+  const typedN = results.filter(r => r.typed).length;
+  const detail = `items ${items} · words matched ${avg}% · ${Math.round((Date.now() - t0) / 60000)} min · attempt ${attempt} · ${typedN ? `TYPED ${typedN}/${results.length} (⌨) · ` : ""}${heard}`;
   return { sid, total, u11: unit(11), u12: unit(12), u13: unit(13), u14: unit(14), u15: unit(15), detail };
 }
 async function send(p) {
